@@ -1,3 +1,8 @@
+; Purpose: Name the DLL and list the only two functions it makes visible to Windows.
+; Works with: provider.cpp; scripts/build-amsi.ps1
+;
+; COM finds the provider through DllGetClassObject and asks DllCanUnloadNow before unloading it.
+; PRIVATE keeps them out of the import library, because nothing should link against them directly.
 LIBRARY SentinelAVAmsi
 EXPORTS
     DllGetClassObject PRIVATE

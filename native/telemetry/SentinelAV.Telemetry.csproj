@@ -1,3 +1,9 @@
+<!--
+  Purpose: Build settings for the kernel file-write collector (SentinelAV.Telemetry.exe).
+  Works with: Program.cs; LabProbeWriter.cs; scripts/Build-KernelCollector.ps1
+  It is a .NET 8 console program. The only package it needs is TraceEvent, Microsoft's library
+  for reading Event Tracing for Windows (ETW) sessions.
+-->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>

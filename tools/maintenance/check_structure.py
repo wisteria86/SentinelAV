@@ -17,6 +17,8 @@ EXCLUDED = {'vendor', 'obj', 'bin', '__pycache__'}
 # in physical lines.
 PYTHON_STATEMENT_LIMIT = 300
 OTHER_LINE_LIMIT = 250
+# Languages whose comments start with //, so comment-only lines can be told apart cheaply.
+C_FAMILY = {'.cpp', '.c', '.h', '.cs'}
 
 
 def code_files():
@@ -41,9 +43,15 @@ def size_of(text, suffix):
     """Return (size, unit, limit) for one file.
 
     For Python the size is the number of statements (docstrings excluded), which does not depend
-    on how the code is laid out. Other languages are not parsed here, so their physical line
-    count is used.
+    on how the code is laid out. Other languages are not parsed here, so lines are counted; in
+    the C family, blank lines and lines that hold only a // comment are skipped, so explaining
+    the code never pushes a file over the limit.
     """
+    if suffix in C_FAMILY:
+        code = [
+            line for line in text.splitlines() if line.strip() and not line.strip().startswith('//')
+        ]
+        return len(code), 'code lines', OTHER_LINE_LIMIT
     if suffix != '.py':
         return len(text.splitlines()), 'lines', OTHER_LINE_LIMIT
     try:
